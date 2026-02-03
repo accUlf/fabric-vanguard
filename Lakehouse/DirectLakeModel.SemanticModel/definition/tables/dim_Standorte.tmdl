@@ -1,0 +1,103 @@
+table dim_Standorte
+	lineageTag: e40a52af-794c-4873-8697-5dc78dd4a9aa
+	sourceLineageTag: [Gold].[dim_Standorte]
+
+	column _c0
+		dataType: int64
+		formatString: 0
+		lineageTag: 3eb790c8-c859-4ac7-b7bd-74581b865c4b
+		sourceLineageTag: _c0
+		summarizeBy: none
+		sourceColumn: _c0
+
+		annotation SummarizationSetBy = Automatic
+
+	column Standort_ID
+		dataType: string
+		lineageTag: d75c4455-c1a9-4d47-a4d9-11046d61a1ef
+		sourceLineageTag: Standort_ID
+		summarizeBy: none
+		sourceColumn: Standort_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Standort_Name
+		dataType: string
+		lineageTag: 4d651c46-f4eb-40c0-8b25-8dc51a975f51
+		sourceLineageTag: Standort_Name
+		summarizeBy: none
+		sourceColumn: Standort_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stadt
+		dataType: string
+		lineageTag: fe7b68c4-f650-4703-b634-701e8de58495
+		sourceLineageTag: Stadt
+		summarizeBy: none
+		sourceColumn: Stadt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adresse
+		dataType: string
+		lineageTag: 5f96153c-5b5f-4393-9ef3-5c7cb1f7aafb
+		sourceLineageTag: Adresse
+		summarizeBy: none
+		sourceColumn: Adresse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Organisation
+		dataType: string
+		lineageTag: a160c658-ea47-4e9d-8d63-c6ef362d94b0
+		sourceLineageTag: Organisation
+		summarizeBy: none
+		sourceColumn: Organisation
+
+		annotation SummarizationSetBy = Automatic
+
+	column KO_Organisation
+		dataType: string
+		lineageTag: 43724c75-57ad-4fdc-bd88-6f18645b1b14
+		sourceLineageTag: KO_Organisation
+		summarizeBy: none
+		sourceColumn: KO_Organisation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mitarbeiter
+		dataType: int64
+		formatString: 0
+		lineageTag: e051252d-662d-43c3-b6ff-384ecf9fc434
+		sourceLineageTag: Mitarbeiter
+		summarizeBy: none
+		sourceColumn: Mitarbeiter
+
+		annotation SummarizationSetBy = Automatic
+
+	column xCode
+		dataType: string
+		lineageTag: 2a17438a-599e-4ddd-8f26-615f0a2de01c
+		sourceLineageTag: xCode
+		summarizeBy: none
+		sourceColumn: xCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column yCode
+		dataType: string
+		lineageTag: ab90bc8b-baab-43ab-8e3d-76c555757bef
+		sourceLineageTag: yCode
+		summarizeBy: none
+		sourceColumn: yCode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Standorte = entity
+		mode: directLake
+		source
+			entityName: dim_Standorte
+			schemaName: Gold
+			expressionSource: 'DirectLake - LH_FABRIC_DEMO_Allgemein'
+

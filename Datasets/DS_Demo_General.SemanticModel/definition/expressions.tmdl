@@ -1,0 +1,143 @@
+expression t_standorte =
+		let
+		    Source = s_lh_Gold_dim_Standorte,
+		    #"Clean Column Names" = Table.TransformColumnNames(Source, each Text.Replace(if Text.Contains(_, "Aktuell") or Text.Contains(_, "Leadquelle") or Text.Contains(_, "betreue") then _ else Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(_, "ae", "ä"), "oe", "ö"), "ue", "ü"), "Ae", "Ä"), "Oe", "Ö"), "Ue", "Ü"), "_", " "))
+		in
+		    #"Clean Column Names"
+	lineageTag: 1aa7ba84-2f95-4e70-ad01-97a8dd8612ef
+	queryGroup: Transform
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression t_kunden =
+		let
+		    Source = s_lh_Gold_dim_Kunden,
+		    #"Clean Column Names" = Table.TransformColumnNames(Source, each Text.Replace(if Text.Contains(_, "Aktuell") or Text.Contains(_, "Leadquelle") or Text.Contains(_, "betreue") then _ else Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(_, "ae", "ä"), "oe", "ö"), "ue", "ü"), "Ae", "Ä"), "Oe", "Ö"), "Ue", "Ü"), "_", " "))
+		in
+		    #"Clean Column Names"
+	lineageTag: fb05c9f9-78fc-4c31-967c-c9fa00457214
+	queryGroup: Transform
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression t_buchungszeilen =
+		let
+		    Source = s_lh_Gold_fakt_Buchungszeilen,
+		    #"Clean Column Names" = Table.TransformColumnNames(Source, each Text.Replace(if Text.Contains(_, "Aktuell") or Text.Contains(_, "Leadquelle") or Text.Contains(_, "betreue") then _ else Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(_, "ae", "ä"), "oe", "ö"), "ue", "ü"), "Ae", "Ä"), "Oe", "Ö"), "Ue", "Ü"), "_", " ")),
+		    #"Renamed Columns" = Table.RenameColumns(#"Clean Column Names",{{"Revenü", "Revenue"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: 2260bba7-72a1-4c50-b82f-84240e3bcd24
+	queryGroup: Transform
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression t_artikel =
+		let
+		    Source = s_lh_Gold_dim_Artikel,
+		    #"Clean Column Names" = Table.TransformColumnNames(Source, each Text.Replace(if Text.Contains(_, "Aktuell") or Text.Contains(_, "Leadquelle") or Text.Contains(_, "betreue") then _ else Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(_, "ae", "ä"), "oe", "ö"), "ue", "ü"), "Ae", "Ä"), "Oe", "Ö"), "Ue", "Ü"), "_", " "))
+		in
+		    #"Clean Column Names"
+	lineageTag: 2f38275c-d580-42b5-95c5-789f857d653a
+	queryGroup: Transform
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression t_date =
+		let
+		    Source = s_lh_Gold_dim_Date,
+		    #"Clean Column Names" = Table.TransformColumnNames(Source, each Text.Replace(if Text.Contains(_, "Aktuell") or Text.Contains(_, "Leadquelle") or Text.Contains(_, "betreue") then _ else Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(_, "ae", "ä"), "oe", "ö"), "ue", "ü"), "Ae", "Ä"), "Oe", "Ö"), "Ue", "Ü"), "_", " "))
+		in
+		    #"Clean Column Names"
+	lineageTag: 7dc534e1-602a-4521-9a69-51929835a324
+	queryGroup: Transform
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression s_lh_Gold_dim_Artikel =
+		let
+		    Source = Sql.Database(data_source, "LH_TSC_DEMO_Allgemein"),
+		    Gold_dim_Artikel = Source{[Schema="Gold",Item="dim_Artikel"]}[Data]
+		in
+		    Gold_dim_Artikel
+	lineageTag: 1e5e2b18-fea3-496b-ad07-d20045383ff3
+	queryGroup: Extract
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression s_lh_Gold_dim_Date =
+		let
+		    Source = Sql.Database(data_source, "LH_TSC_DEMO_Allgemein"),
+		    Gold_dim_date = Source{[Schema="Gold",Item="dim_Date"]}[Data]
+		in
+		    Gold_dim_date
+	lineageTag: 51f6a092-6000-4eac-a17b-fdc6a744f89c
+	queryGroup: Extract
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression s_lh_Gold_dim_Kunden =
+		let
+		    Source = Sql.Database(data_source, "LH_TSC_DEMO_Allgemein"),
+		    Gold_dim_Kunden = Source{[Schema="Gold",Item="dim_Kunden"]}[Data]
+		in
+		    Gold_dim_Kunden
+	lineageTag: 82f42ac9-9458-436d-b91e-6be56461e297
+	queryGroup: Extract
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression s_lh_Gold_dim_Standorte =
+		let
+		    Source = Sql.Database(data_source, "LH_TSC_DEMO_Allgemein"),
+		    Gold_dim_Standorte = Source{[Schema="Gold",Item="dim_Standorte"]}[Data]
+		in
+		    Gold_dim_Standorte
+	lineageTag: 68055fc6-f336-4031-9768-f34e9d559f27
+	queryGroup: Extract
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression s_lh_Gold_fakt_Buchungszeilen =
+		let
+		    Source = Sql.Database(data_source, "LH_TSC_DEMO_Allgemein"),
+		    Gold_dim_Standorte = Source{[Schema="Gold",Item="fakt_Buchungszeilen"]}[Data]
+		in
+		    Gold_dim_Standorte
+	lineageTag: ec17d650-46b2-46cb-8c74-bb162dfe5951
+	queryGroup: Extract
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+/// Connection Strings to the SQL-Endpoint of the Lakehouses in Stages _ENTW, <PROD> und _TEST. Please consider the sorting:
+/// 1. _ENTW
+/// 2. <PROD> (DEFAULT)
+/// 3. _TEST
+expression data_source = "vqevhkbilagutdbh7aqhndh2xe-ggxii2lm7qvuxifzplwqqhr6qy.datawarehouse.fabric.microsoft.com" meta [IsParameterQuery=true, List={"otuzegy6fksexb76dalqdqac3q-hmccvkqmcuretiq3mvpvdg5va4.datawarehouse.fabric.microsoft.com", "otuzegy6fksexb76dalqdqac3q-7lmtvnlpfr5erbkpyb2fxuviyu.datawarehouse.fabric.microsoft.com", "otuzegy6fksexb76dalqdqac3q-dqsp5zyrihsejh3jbdxvpaaaha.datawarehouse.fabric.microsoft.com", "vqevhkbilagutdbh7aqhndh2xe-ggxii2lm7qvuxifzplwqqhr6qy.datawarehouse.fabric.microsoft.com"}, DefaultValue="vqevhkbilagutdbh7aqhndh2xe-ggxii2lm7qvuxifzplwqqhr6qy.datawarehouse.fabric.microsoft.com", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9d39e402-941e-448a-80a8-77cbdf114476
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

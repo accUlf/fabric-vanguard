@@ -1,0 +1,32 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {},
+  "name": "Mein Dataflow",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "Query": {
+      "queryId": "7b7905eb-afa4-4c7f-a8d1-a7425c3ca5f4",
+      "queryName": "Query",
+      "loadEnabled": false
+    },
+    "Query_DataDestination": {
+      "queryId": "3518af60-638d-436b-9bf9-32fb464e27a6",
+      "queryName": "Query_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "https://accantec.sharepoint.com/sites/TSCFabric",
+      "kind": "SharePoint",
+      "connectionId": "{\"ClusterId\":\"fddcd178-1485-4b5e-9db0-6e01d740abd0\",\"DatasourceId\":\"233ecb4a-746d-4267-a1a0-7e4e6e094fb8\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"fddcd178-1485-4b5e-9db0-6e01d740abd0\",\"DatasourceId\":\"2e9a9a9e-ec2f-4e83-8dd1-a1af21b88da9\"}"
+    }
+  ]
+}

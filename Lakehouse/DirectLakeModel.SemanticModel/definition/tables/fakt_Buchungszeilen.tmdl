@@ -1,0 +1,148 @@
+table fakt_Buchungszeilen
+	lineageTag: 032f9e33-1cba-438f-8952-d0e3b1e8aed1
+	sourceLineageTag: [Gold].[fakt_Buchungszeilen]
+
+	column _c0
+		dataType: int64
+		formatString: 0
+		lineageTag: a84fd1b4-5101-4bce-a7d0-8d863228e7b3
+		sourceLineageTag: _c0
+		summarizeBy: sum
+		sourceColumn: _c0
+
+		annotation SummarizationSetBy = Automatic
+
+	column Positiontype
+		dataType: string
+		lineageTag: ced4986b-147e-420b-a1ee-7b0cf12c771f
+		sourceLineageTag: Positiontype
+		summarizeBy: none
+		sourceColumn: Positiontype
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account
+		dataType: int64
+		formatString: 0
+		lineageTag: 10060660-0e21-4f72-935f-40c727eed356
+		sourceLineageTag: Account
+		summarizeBy: sum
+		sourceColumn: Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column PositionNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 46e23bb5-7b82-4f6a-854a-f6d67e766cde
+		sourceLineageTag: PositionNo
+		summarizeBy: sum
+		sourceColumn: PositionNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 47d026a8-c6df-40fd-abdf-b4dfe7d14e78
+		sourceLineageTag: InvoiceNo
+		summarizeBy: sum
+		sourceColumn: InvoiceNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Position
+		dataType: int64
+		formatString: 0
+		lineageTag: c84b0220-5f2c-44cd-9027-112e702827e2
+		sourceLineageTag: Position
+		summarizeBy: sum
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: int64
+		formatString: 0
+		lineageTag: 158e1ab3-19db-4060-997b-1e2c944b77c4
+		sourceLineageTag: Customer
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: int64
+		formatString: 0
+		lineageTag: 2388a1fc-ea4b-4d89-b6f6-fd089fa40ad0
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column SinglePrice
+		dataType: string
+		lineageTag: b64653c8-8237-444c-b628-f316d7e1a3d0
+		sourceLineageTag: SinglePrice
+		summarizeBy: none
+		sourceColumn: SinglePrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ed2d5cc-1b03-4e7e-8dca-621cf2214d25
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: string
+		lineageTag: 95c839ed-e50b-49d8-8c2a-16ce789a0f6a
+		sourceLineageTag: Amount
+		summarizeBy: none
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Posting_Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7ed3b042-5d47-4a28-aeb7-9f2e75c39c5d
+		sourceLineageTag: Posting_Date
+		summarizeBy: none
+		sourceColumn: Posting_Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Store
+		dataType: string
+		lineageTag: 157287db-9402-459c-90b8-a1f70c716322
+		sourceLineageTag: Store
+		summarizeBy: none
+		sourceColumn: Store
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue
+		dataType: double
+		lineageTag: 5d1648dc-bfa0-43bb-b1b2-349f715f2d24
+		sourceLineageTag: Revenue
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fakt_Buchungszeilen = entity
+		mode: directLake
+		source
+			entityName: fakt_Buchungszeilen
+			schemaName: Gold
+			expressionSource: 'DirectLake - LH_FABRIC_DEMO_Allgemein'
+

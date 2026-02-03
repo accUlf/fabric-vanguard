@@ -1,0 +1,16 @@
+relationship b171ecc1-da01-7b8e-3298-79ad0c29128b
+	fromColumn: fakt_Buchungszeilen.Customer
+	toColumn: dim_Kunden.Customer_ID
+
+relationship abc99d87-03fa-0884-030f-38309e4a8bb6
+	fromColumn: fakt_Buchungszeilen.Posting_Date
+	toColumn: dim_Date.Date
+
+relationship 23c32096-7ae6-e547-4fac-bb8767f789a8
+	fromColumn: fakt_Buchungszeilen.Store
+	toColumn: dim_Standorte.Standort_ID
+
+relationship ef6a3443-5d7d-0e82-c3a6-46e85b4a7c23
+	fromColumn: fakt_Buchungszeilen.Item
+	toColumn: dim_Artikel.Item_No
+

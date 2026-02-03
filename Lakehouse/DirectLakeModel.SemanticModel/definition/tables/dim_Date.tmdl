@@ -1,0 +1,147 @@
+table dim_Date
+	lineageTag: 4ca5b339-a418-4d18-83ac-0a382b757cb7
+	sourceLineageTag: [Gold].[dim_Date]
+
+	column Date_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 991634bc-673a-4c04-beb9-e703863a8222
+		sourceLineageTag: Date_ID
+		summarizeBy: none
+		sourceColumn: Date_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 181d65c8-33b0-4100-9972-6336a3bebb37
+		sourceLineageTag: Date
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Jahr
+		dataType: int64
+		formatString: 0
+		lineageTag: 68069e91-1233-4b8c-84a1-cf0a2574a4bb
+		sourceLineageTag: Jahr
+		summarizeBy: none
+		sourceColumn: Jahr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monat
+		dataType: int64
+		formatString: 0
+		lineageTag: af9a06c6-cb1a-47ba-87d8-9f9321031989
+		sourceLineageTag: Monat
+		summarizeBy: none
+		sourceColumn: Monat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monat_Name
+		dataType: string
+		lineageTag: d45d4d2a-be58-43d4-9468-dcbae98054bf
+		sourceLineageTag: Monat_Name
+		summarizeBy: none
+		sourceColumn: Monat_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quartal
+		dataType: int64
+		formatString: 0
+		lineageTag: 30d88765-6bc4-40ff-b403-77c31cec5d65
+		sourceLineageTag: Quartal
+		summarizeBy: none
+		sourceColumn: Quartal
+
+		annotation SummarizationSetBy = Automatic
+
+	column JahrQuartal
+		dataType: string
+		lineageTag: 416dad35-e15c-40ce-82f1-40a5bf5843e9
+		sourceLineageTag: JahrQuartal
+		summarizeBy: none
+		sourceColumn: JahrQuartal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kalenderwoche
+		dataType: int64
+		formatString: 0
+		lineageTag: 35280719-6f11-4dad-9bf5-c76fe478a9b5
+		sourceLineageTag: Kalenderwoche
+		summarizeBy: none
+		sourceColumn: Kalenderwoche
+
+		annotation SummarizationSetBy = Automatic
+
+	column Wochentag
+		dataType: int64
+		formatString: 0
+		lineageTag: 848c2b29-7945-4a73-bc7d-da2f0b49669e
+		sourceLineageTag: Wochentag
+		summarizeBy: none
+		sourceColumn: Wochentag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Wochentag_Name
+		dataType: string
+		lineageTag: 15fe8ed9-abdd-4c2a-8e78-379e2b76909e
+		sourceLineageTag: Wochentag_Name
+		summarizeBy: none
+		sourceColumn: Wochentag_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tag
+		dataType: int64
+		formatString: 0
+		lineageTag: 61d408e4-7a81-4af4-ad32-21e72ed294dc
+		sourceLineageTag: Tag
+		summarizeBy: none
+		sourceColumn: Tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tag_im_Jahr
+		dataType: int64
+		formatString: 0
+		lineageTag: 05e7df86-057b-4da8-b9fd-125b432351b3
+		sourceLineageTag: Tag_im_Jahr
+		summarizeBy: none
+		sourceColumn: Tag_im_Jahr
+
+		annotation SummarizationSetBy = Automatic
+
+	column JahrMonat
+		dataType: string
+		lineageTag: 786dc0b9-7712-425c-b2e7-82f52c66d9f5
+		sourceLineageTag: JahrMonat
+		summarizeBy: none
+		sourceColumn: JahrMonat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monatsende
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5358d85f-1130-46a7-af4f-c29e034cbf39
+		sourceLineageTag: Monatsende
+		summarizeBy: none
+		sourceColumn: Monatsende
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Date = entity
+		mode: directLake
+		source
+			entityName: dim_Date
+			schemaName: Gold
+			expressionSource: 'DirectLake - LH_FABRIC_DEMO_Allgemein'
+

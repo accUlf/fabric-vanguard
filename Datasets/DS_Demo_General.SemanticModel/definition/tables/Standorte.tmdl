@@ -1,0 +1,98 @@
+table Standorte
+	lineageTag: d2b2af03-4af5-408b-acf8-443be9f93d57
+
+	column 'Standort ID'
+		dataType: string
+		lineageTag: 29407ca3-77c1-4a87-bedc-34f7ce2a310c
+		summarizeBy: none
+		sourceColumn: Standort ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Standort Name'
+		dataType: string
+		lineageTag: 24cfec93-59ee-40b7-a978-a54653e27f70
+		summarizeBy: none
+		sourceColumn: Standort Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stadt
+		dataType: string
+		lineageTag: 9712d441-50c8-4785-b014-cbd4bcb9c35e
+		summarizeBy: none
+		sourceColumn: Stadt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adresse
+		dataType: string
+		lineageTag: 798b4965-d9a3-4eaf-82bd-9baebf61ff05
+		summarizeBy: none
+		sourceColumn: Adresse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Organisation
+		dataType: string
+		lineageTag: 03f7c275-17da-4caa-9fe9-c98ffe10db5a
+		summarizeBy: none
+		sourceColumn: Organisation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KO Organisation'
+		dataType: string
+		lineageTag: c9565253-32b7-4793-bafb-8671637f1875
+		summarizeBy: none
+		sourceColumn: KO Organisation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mitarbeiter
+		dataType: int64
+		formatString: 0
+		lineageTag: 78a23561-22e1-47e9-b58d-9cc9bef3e857
+		summarizeBy: none
+		sourceColumn: Mitarbeiter
+
+		annotation SummarizationSetBy = Automatic
+
+	column xCode
+		dataType: string
+		lineageTag: 898d1bfb-11f8-4e06-a30e-4d2b827fa8c2
+		summarizeBy: none
+		sourceColumn: xCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column yCode
+		dataType: string
+		lineageTag: 5957ca71-4f15-46b3-8530-904d0441f6af
+		summarizeBy: none
+		sourceColumn: yCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' c0'
+		dataType: int64
+		formatString: 0
+		lineageTag: fec282fa-eabf-4512-a175-46cf0cbc8e66
+		summarizeBy: none
+		sourceColumn: " c0"
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Standorte = m
+		mode: import
+		queryGroup: Load
+		source =
+				let
+				    Source = t_standorte
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

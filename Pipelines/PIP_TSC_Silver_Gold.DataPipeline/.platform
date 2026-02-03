@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PIP_TSC_Silver_Gold"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e5d934ec-e9ad-a3f6-445b-7adffc66e6b6"
+  }
+}

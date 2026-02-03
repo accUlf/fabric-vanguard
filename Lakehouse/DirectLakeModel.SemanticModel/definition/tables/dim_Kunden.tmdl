@@ -1,0 +1,86 @@
+table dim_Kunden
+	lineageTag: a0c99535-4560-4d82-b6d8-aa2bfcac4fd8
+	sourceLineageTag: [Gold].[dim_Kunden]
+
+	column _c0
+		dataType: int64
+		formatString: 0
+		lineageTag: a9b2f9d3-b7ac-41de-9af6-9398b8d0abc9
+		sourceLineageTag: _c0
+		summarizeBy: none
+		sourceColumn: _c0
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 591dccd0-758e-4334-a05c-c0ef38d31f36
+		sourceLineageTag: Customer_ID
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 837ee6f4-d571-4409-bda7-2da5ce59d20c
+		sourceLineageTag: Name
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_Name
+		dataType: string
+		lineageTag: f592a3bc-af82-4fdd-919c-304829c5b522
+		sourceLineageTag: First_Name
+		summarizeBy: none
+		sourceColumn: First_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sex
+		dataType: string
+		lineageTag: 8f43ab1a-deaa-434c-8fa9-47b1ef5c60a3
+		sourceLineageTag: Sex
+		summarizeBy: none
+		sourceColumn: Sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 1a620b40-01f7-4b77-8cbe-93df3752709f
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adress
+		dataType: string
+		lineageTag: 961124c1-cd63-406b-ab71-682f6ee4519d
+		sourceLineageTag: Adress
+		summarizeBy: none
+		sourceColumn: Adress
+
+		annotation SummarizationSetBy = Automatic
+
+	column Birthday
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 65f2c095-d103-4228-84a6-47fc858773aa
+		sourceLineageTag: Birthday
+		summarizeBy: none
+		sourceColumn: Birthday
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Kunden = entity
+		mode: directLake
+		source
+			entityName: dim_Kunden
+			schemaName: Gold
+			expressionSource: 'DirectLake - LH_FABRIC_DEMO_Allgemein'
+

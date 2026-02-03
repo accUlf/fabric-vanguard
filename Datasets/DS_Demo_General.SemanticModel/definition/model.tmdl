@@ -1,0 +1,43 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: de-DE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Extract
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Transform
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Load
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation PBI_QueryOrder = ["s_lh_Gold_dim_Artikel","s_lh_Gold_dim_Date","s_lh_Gold_dim_Kunden","s_lh_Gold_dim_Standorte","t_standorte","Standorte","t_kunden","Kunden","t_buchungszeilen","t_artikel","Artikel","Buchungszeilen","t_date","Datum","s_lh_Gold_fakt_Buchungszeilen","data_source"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.145.1105.0 (25.07)+decbc46fce458c5b8d5109d6f32a743f2ac949c8
+
+ref table Standorte
+ref table Kunden
+ref table Artikel
+ref table Buchungszeilen
+ref table DateTableTemplate_81ce4863-6a1c-4ded-8166-bf7a3dc68d2f
+ref table Datum
+ref table LocalDateTable_a6f289ae-4121-4a6e-ba23-2a052559d829
+ref table LocalDateTable_f0df2c56-25c7-4345-a4f1-ae3521701845
+ref table Measures_Table
+ref table LocalDateTable_4c00eebd-b1b9-4537-892a-5a8999a1b261
+
+ref cultureInfo en-US
+

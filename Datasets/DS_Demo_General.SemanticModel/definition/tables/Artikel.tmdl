@@ -1,0 +1,97 @@
+table Artikel
+	lineageTag: 5eb94675-18fb-47ab-a238-2447aed0831b
+
+	column 'Item No'
+		dataType: int64
+		formatString: 0
+		lineageTag: 412a39a1-7e16-42f2-ab38-630ce5c94cfb
+		summarizeBy: none
+		sourceColumn: Item No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: a64bd2db-9fdb-4484-9dc8-98d291bfd4e7
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Catergory'
+		dataType: string
+		lineageTag: b9ff38cb-d13a-4a52-ad06-a5aec9cffa47
+		summarizeBy: none
+		sourceColumn: Sub Catergory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Main Category'
+		dataType: string
+		lineageTag: b2dd34b4-bb50-457f-a67d-1b12829718aa
+		summarizeBy: none
+		sourceColumn: Main Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Base Price'
+		dataType: double
+		lineageTag: 88a41985-6f5b-4a6e-bb9b-78b203dbcde3
+		summarizeBy: none
+		sourceColumn: Base Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Purchase Price'
+		dataType: double
+		lineageTag: 952162dd-701d-490a-b82c-ee0182d542fd
+		summarizeBy: none
+		sourceColumn: Purchase Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PreferenceM
+		dataType: double
+		lineageTag: 04c9b0c5-0298-45f4-8283-f94ee1fe3b1f
+		summarizeBy: none
+		sourceColumn: PreferenceM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Lieferzeit in Tagen'
+		dataType: int64
+		formatString: 0
+		lineageTag: 26a3344d-9a0e-4763-af2e-3196ecd8265e
+		summarizeBy: none
+		sourceColumn: Lieferzeit in Tagen
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mindestabnahmemenge Basis'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c5ce1d9-f913-4495-9882-417504bec64a
+		summarizeBy: none
+		sourceColumn: Mindestabnahmemenge Basis
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Artikel = m
+		mode: import
+		queryGroup: Load
+		source =
+				let
+				    Source = t_artikel
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

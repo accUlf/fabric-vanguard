@@ -1,0 +1,101 @@
+table dim_Artikel
+	lineageTag: 377b62a1-a8ce-4d37-ba27-2a6138c34e28
+	sourceLineageTag: [Gold].[dim_Artikel]
+
+	column Item_No
+		dataType: int64
+		formatString: 0
+		lineageTag: 32c4b7d9-ee4b-44dd-b5d4-354494241961
+		sourceLineageTag: Item_No
+		summarizeBy: none
+		sourceColumn: Item_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: e80a479e-54f4-4dd6-aa5f-010d188f22b4
+		sourceLineageTag: Description
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub_Catergory
+		dataType: string
+		lineageTag: ea3f409c-173d-484b-a16a-3f4799393a96
+		sourceLineageTag: Sub_Catergory
+		summarizeBy: none
+		sourceColumn: Sub_Catergory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Main_Category
+		dataType: string
+		lineageTag: b07de802-e528-41d8-9c07-fd4bc4c6b5f1
+		sourceLineageTag: Main_Category
+		summarizeBy: none
+		sourceColumn: Main_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Base_Price
+		dataType: double
+		lineageTag: 97a2feab-9f1e-462e-b579-9744d7d5f836
+		sourceLineageTag: Base_Price
+		summarizeBy: none
+		sourceColumn: Base_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Purchase_Price
+		dataType: double
+		lineageTag: e889449e-4b9e-4cf2-ab02-aa7ed6918a61
+		sourceLineageTag: Purchase_Price
+		summarizeBy: none
+		sourceColumn: Purchase_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PreferenceM
+		dataType: double
+		lineageTag: 5ea67bf6-78f5-495c-9d51-929b207644dc
+		sourceLineageTag: PreferenceM
+		summarizeBy: none
+		sourceColumn: PreferenceM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Lieferzeit_in_Tagen
+		dataType: int64
+		formatString: 0
+		lineageTag: 9662aa15-86de-48bc-bb2e-5d2ee074aa75
+		sourceLineageTag: Lieferzeit_in_Tagen
+		summarizeBy: none
+		sourceColumn: Lieferzeit_in_Tagen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mindestabnahmemenge_Basis
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c202b1e-e1f8-4520-a167-a18526766bb9
+		sourceLineageTag: Mindestabnahmemenge_Basis
+		summarizeBy: none
+		sourceColumn: Mindestabnahmemenge_Basis
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Artikel = entity
+		mode: directLake
+		source
+			entityName: dim_Artikel
+			schemaName: Gold
+			expressionSource: 'DirectLake - LH_FABRIC_DEMO_Allgemein'
+

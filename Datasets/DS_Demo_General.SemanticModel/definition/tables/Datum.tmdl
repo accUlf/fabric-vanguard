@@ -1,0 +1,152 @@
+table Datum
+	lineageTag: d29aab0c-cd3f-4882-9933-651862431e2a
+
+	column 'Date ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 488650c6-d2b7-44da-a2cc-00efea45ff3f
+		summarizeBy: count
+		sourceColumn: Date ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a6edc26a-839b-445c-a905-427682a76b74
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 496cefc5-d56e-4533-b2ac-2d98657c4a2a
+			defaultHierarchy: LocalDateTable_a6f289ae-4121-4a6e-ba23-2a052559d829.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Jahr
+		dataType: int64
+		formatString: 0
+		lineageTag: 9291914e-14df-4f1e-b7fe-29570998bacd
+		summarizeBy: sum
+		sourceColumn: Jahr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monat
+		dataType: int64
+		formatString: 0
+		lineageTag: 6328df39-548e-4256-b790-1e2769601370
+		summarizeBy: sum
+		sourceColumn: Monat
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monat Name'
+		dataType: string
+		lineageTag: 13609899-913b-4cfb-acb6-1ae7e6355acc
+		summarizeBy: none
+		sourceColumn: Monat Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quartal
+		dataType: int64
+		formatString: 0
+		lineageTag: 44cba4d1-9075-4dd7-ae54-9fc8e6aa0fb9
+		summarizeBy: sum
+		sourceColumn: Quartal
+
+		annotation SummarizationSetBy = Automatic
+
+	column JahrQuartal
+		dataType: string
+		lineageTag: 2e1a0e17-8da4-4897-a1db-98b63738f60d
+		summarizeBy: none
+		sourceColumn: JahrQuartal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kalenderwoche
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c141e66-c59b-4332-b148-b66298dcaba3
+		summarizeBy: sum
+		sourceColumn: Kalenderwoche
+
+		annotation SummarizationSetBy = Automatic
+
+	column Wochentag
+		dataType: int64
+		formatString: 0
+		lineageTag: ed0559d5-f5d5-40d3-8cea-0ff91949042e
+		summarizeBy: sum
+		sourceColumn: Wochentag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Wochentag Name'
+		dataType: string
+		lineageTag: 455254df-1d3c-49c5-be06-63dde884e15e
+		summarizeBy: none
+		sourceColumn: Wochentag Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tag
+		dataType: int64
+		formatString: 0
+		lineageTag: 72aa4e0d-3d20-48cd-a20e-70f0944ce9b1
+		summarizeBy: sum
+		sourceColumn: Tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tag im Jahr'
+		dataType: int64
+		formatString: 0
+		lineageTag: c3a766ab-c9e0-4f01-afc5-e5987627104a
+		summarizeBy: sum
+		sourceColumn: Tag im Jahr
+
+		annotation SummarizationSetBy = Automatic
+
+	column JahrMonat
+		dataType: string
+		lineageTag: 87820477-6110-4dae-aef0-33273b152296
+		summarizeBy: none
+		sourceColumn: JahrMonat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monatsende
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 902ef1d0-d084-4983-8d8e-529fa708904f
+		summarizeBy: none
+		sourceColumn: Monatsende
+
+		variation Variation
+			isDefault
+			relationship: bd1388a9-bd2a-44c9-af9c-6249ba2f6538
+			defaultHierarchy: LocalDateTable_f0df2c56-25c7-4345-a4f1-ae3521701845.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Datum = m
+		mode: import
+		queryGroup: Load
+		source =
+				let
+				    Source = t_date
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,23 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "546a6149-30a0-9139-4ca6-706183184977",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "sessionTag": "pipeline_session"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_TSC_Landing_Bronze",
+        "dependsOn": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+table Kunden
+	lineageTag: 75d9aa81-d690-4b5e-aa22-45979f0907a5
+
+	column 'Customer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4372c963-0c79-4761-9171-c17e4700403f
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: e034bfdf-b966-48db-a572-b95cb192afd4
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Name'
+		dataType: string
+		lineageTag: 6828e2cd-83ea-4da4-8a2a-c8a5ac82d3b7
+		summarizeBy: none
+		sourceColumn: First Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sex
+		dataType: string
+		lineageTag: 77fd4277-8bce-46e1-a029-d4bdb4b4bf7e
+		summarizeBy: none
+		sourceColumn: Sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 717a864b-7819-4101-abbd-c4c4bd661cb6
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adress
+		dataType: string
+		lineageTag: 8374ceef-2243-48fc-b1c2-2bbf297d900e
+		summarizeBy: none
+		sourceColumn: Adress
+
+		annotation SummarizationSetBy = Automatic
+
+	column Birthday
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f6752289-3679-4a30-a6b9-4154966c962e
+		summarizeBy: none
+		sourceColumn: Birthday
+
+		variation Variation
+			isDefault
+			relationship: d8208232-fb4d-47a0-b17c-0105df73f7a2
+			defaultHierarchy: LocalDateTable_4c00eebd-b1b9-4537-892a-5a8999a1b261.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' c0'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6814d42c-786f-4ea2-a937-c00f2c550b93
+		summarizeBy: sum
+		sourceColumn: " c0"
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Kunden = m
+		mode: import
+		queryGroup: Load
+		source =
+				let
+				    Source = t_kunden
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,23 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "165006cd-a425-8e87-4970-df9154d4b988",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "sessionTag": "pipeline_session"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_TSC_Silver_Gold_General",
+        "dependsOn": []
+      }
+    ]
+  }
+}

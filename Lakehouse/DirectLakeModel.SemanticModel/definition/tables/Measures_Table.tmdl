@@ -1,0 +1,59 @@
+table Measures_Table
+	lineageTag: 2c96e0de-8f98-4959-97fb-d8481c7b20d2
+
+	measure 'Anzahl Mitarbeiter' = ```
+			SUM(dim_Standorte[Mitarbeiter]) 
+			```
+		formatString: 0
+		lineageTag: d3601254-55fe-4988-ab07-b9fc7b3a5240
+
+	measure 'Anzahl Sonntage' = ```
+			
+			    CALCULATE(COUNT('dim_Date'[Date]),'dim_Date'[Wochentag_Name]="Sunday") 
+			```
+		formatString: 0
+		lineageTag: 33fe3458-2ac1-4055-a93d-6fc2a870e72b
+
+	measure 'Ø Umsatz pro Mitarbeiter' = ```
+			
+			    CALCULATE(
+			        DIVIDE([Umsatz], [Anzahl Mitarbeiter]))
+			```
+		lineageTag: e8dfa8ea-9977-4b9b-8ff2-a6d80738e54e
+
+	measure Umsatz = CALCULATE(SuMX(fakt_Buchungszeilen, fakt_Buchungszeilen[Amount]),fakt_Buchungszeilen[Account]>10000)
+		formatString: 0
+		lineageTag: 5ce1206e-ca92-4aa2-a4d8-c895caaaa7e6
+
+	measure 'Anzahl Werktage' = ```
+			
+			CALCULATE(COUNT('dim_Date'[Date]),'dim_Date'[Wochentag Name]<>"Sunday") 
+			```
+		lineageTag: 3c4badd8-19a9-4f1b-b8c5-662aac5f42b3
+
+	measure 'Ø Umsatz pro Tag' = AVERAGEX(VALUES('dim_Date'[Date]), [Umsatz])
+		lineageTag: 551b288c-dba2-4c9b-a6c7-357fef03248c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Name
+		lineageTag: 3ca1c90d-a478-4a5e-ab7b-320697a7954f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_Table = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Name", STRING,
+				    {
+				        { "Measures Table" }
+				    }
+				)
+
+	annotation PBI_Id = 0015bb8e585348ebb9ca1de368dfbf5b
+

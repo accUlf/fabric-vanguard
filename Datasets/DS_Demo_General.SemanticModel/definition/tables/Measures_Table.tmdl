@@ -1,0 +1,151 @@
+table Measures_Table
+	lineageTag: 3922c5ac-6246-41f4-89a2-99e931d416c0
+
+	measure 'Anzahl Mitarbeiter' = ```
+			SUM(Standorte[Mitarbeiter]) 
+			```
+		formatString: 0
+		lineageTag: 28b94c08-3f47-4cd1-aa47-5dee1c4418bd
+
+	measure 'Anzahl Sonntage' = ```
+			
+			    CALCULATE(COUNT('Datum'[Date]),'Datum'[Wochentag Name]="Sunday") 
+			```
+		formatString: 0
+		lineageTag: e80767a2-3a17-453e-b605-b16165b7c053
+
+	measure 'Anzahl Sonntage vergangen' = ```
+			
+			CALCULATE(
+			    COUNTROWS('Datum'),
+			    'Datum'[Wochentag Name] = "Sunday",
+			    'Datum'[Monat] = MAX('Datum'[Monat]),
+			    'Datum'[Date] <= TODAY()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 2e23f3b3-43cd-44e3-8d0e-1231b7197407
+
+	measure 'Anzahl Werktage' = ```
+			
+			CALCULATE(COUNT('Datum'[Date]),'Datum'[Wochentag Name]<>"Sunday") 
+			```
+		formatString: 0
+		lineageTag: 3d4cef58-c51c-4c88-b6d5-a6c679c940a3
+
+	measure 'Anzahl Werktage vergangen' = ```
+			
+			CALCULATE(
+			    COUNTROWS('Datum'),
+			    'Datum'[Wochentag Name] <> "Sunday",
+			    'Datum'[Monat] = MAX('Datum'[Monat]),
+			    'Datum'[Date] <= TODAY()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 8985b7df-63d5-4c41-b990-ba43f834b661
+
+	measure 'Ø Umsatz pro Mitarbeiter' = ```
+			
+			    CALCULATE(
+			        DIVIDE([Umsatz], [Anzahl Mitarbeiter]))
+			```
+		lineageTag: 4e1937b1-2721-443b-a4b4-b5e66bd13605
+
+	measure 'Ø Umsatz pro Tag' = AVERAGEX(VALUES('Datum'[Date]), [Umsatz])
+		lineageTag: 9463d2a9-a073-40fc-887f-c3a3604a3d2d
+
+	measure Umsatz = CALCULATE(SuMX(Buchungszeilen, Buchungszeilen[Amount]),Buchungszeilen[Account]>10000)
+		formatString: 0
+		lineageTag: ca3beafc-9df6-4710-98b6-231a7337b774
+
+	measure 'Umsatz kumuliert monatlich' =
+			
+			VAR maxdatate = LASTDATE('Datum'[Date])
+			VAR firstday = EOMONTH(maxdatate,-1)+1
+			VAR output = CALCULATE('Measures_Table'[Umsatz], DATESBETWEEN('Datum'[Date], firstday, maxdatate))
+			
+			RETURN IF(maxdatate<=TODAY(),output, BLANK())
+		formatString: 0
+		lineageTag: 0f81284a-83b4-4290-a014-d03dcf94ba29
+
+	measure 'Umsatz Sonntage' = ```
+			CALCULATE('Measures_Table'[Umsatz],'Datum'[Wochentag Name]="Sunday") 
+			```
+		formatString: 0
+		lineageTag: 5d5ba5fc-dc4a-4960-b7e1-c8a8d60318f6
+
+	measure 'Umsatz Werktage' = ```
+			CALCULATE('Measures_Table'[Umsatz],'Datum'[Wochentag Name]<>"Sonntag") 
+			```
+		formatString: 0
+		lineageTag: 6f8d71bf-cafa-4fa7-9888-3385b678c805
+
+	measure 'Ø Umsatz Werktags Vorjahr' = ```
+			
+			CALCULATE(
+			    DIVIDE(
+			        'Measures_Table'[Umsatz Werktage], 
+			        'Measures_Table'[Anzahl Werktage], 
+			        0
+			    ),
+			    SAMEPERIODLASTYEAR('Datum'[Date])
+			)
+			```
+		lineageTag: b5741763-4757-444a-bc82-93a6a92eec14
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ø Umsatz Werktags' = ```
+			DIVIDE('Measures_Table'[Umsatz Werktage], Measures_Table[Anzahl Werktage vergangen],0) 
+			```
+		lineageTag: 2a57f068-06ba-459b-9062-89258db068ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ø Umsatz Sonntags Vorjahr' = ```
+			
+			CALCULATE(
+			    DIVIDE(
+			        'Measures_Table'[Umsatz Sonntage], 
+			        'Measures_Table'[Anzahl Sonntage], 
+			        0
+			    ),
+			    SAMEPERIODLASTYEAR('Datum'[Date])
+			)
+			
+			```
+		lineageTag: 5e1ad776-9010-41a9-8f98-851aa49af2d8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ø Umsatz Sonntags' = ```
+			DIVIDE('Measures_Table'[Umsatz Sonntage], 'Measures_Table'[Anzahl Sonntage vergangen],0) 
+			```
+		lineageTag: 9bdbd013-7760-4288-9a84-70c7b63dc1ae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Name
+		lineageTag: 9aa19789-287a-4f13-8183-72e99bdb9b38
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_Table = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Name", STRING,
+				    {
+				        { "Measures Table" }
+				    }
+				)
+
+	annotation PBI_Id = 324794e82b9a48e88315b24adcc1074d
+

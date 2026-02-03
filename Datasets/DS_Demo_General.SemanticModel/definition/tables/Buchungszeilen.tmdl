@@ -1,0 +1,139 @@
+table Buchungszeilen
+	lineageTag: 3decd8f8-c476-4037-a275-740ae972cc0d
+
+	column Positiontype
+		dataType: string
+		lineageTag: 134bfe85-77cb-4103-8fc2-7b3d460d3217
+		summarizeBy: none
+		sourceColumn: Positiontype
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account
+		dataType: int64
+		formatString: 0
+		lineageTag: 82a8ecc0-d099-415a-80eb-6b3b4ff6cfc4
+		summarizeBy: sum
+		sourceColumn: Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column PositionNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 10930ef0-f518-4b49-9f99-43bb4d724325
+		summarizeBy: sum
+		sourceColumn: PositionNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 59bb9a16-e04a-4b9d-9355-66a2326fa64c
+		summarizeBy: sum
+		sourceColumn: InvoiceNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Position
+		dataType: int64
+		formatString: 0
+		lineageTag: fbf4b85f-4b57-4b40-b47e-738a70d17579
+		summarizeBy: sum
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: int64
+		formatString: 0
+		lineageTag: bbdf42a5-53bf-4e2e-a946-1a0258f2083b
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: int64
+		formatString: 0
+		lineageTag: e9372eaf-5182-47f5-96cc-76e8b7cbd592
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column SinglePrice
+		dataType: string
+		lineageTag: 603f0599-cf17-46e0-a83a-b69fb46aa6a4
+		summarizeBy: none
+		sourceColumn: SinglePrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 80385c08-0290-462d-b8bc-40f715ccd50d
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: string
+		lineageTag: 4b66917d-580a-42dc-8f7f-822a9498757c
+		summarizeBy: none
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Posting Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6e6e854a-a8d6-4ce1-9bad-da44f199c67a
+		summarizeBy: none
+		sourceColumn: Posting Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Store
+		dataType: string
+		lineageTag: dbf46fe8-81c7-4b7e-a3aa-1110a210e362
+		summarizeBy: none
+		sourceColumn: Store
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue
+		dataType: double
+		lineageTag: 1b567b1a-3efb-4970-89c3-5f08c4cea89f
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ' c0'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a54db7a-b51b-4ece-8345-825b4030faf3
+		summarizeBy: sum
+		sourceColumn: " c0"
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Buchungszeilen = m
+		mode: import
+		queryGroup: Load
+		source =
+				let
+				    Source = t_buchungszeilen
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "Refresh_Data"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9fcaf7cc-ca91-a4ad-47e0-c9078c1f2a59"
+  }
+}

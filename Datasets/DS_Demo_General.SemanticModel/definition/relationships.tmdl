@@ -1,0 +1,38 @@
+relationship ecf179ab-c83e-ee4d-7e5f-3590810d6bab
+	fromColumn: Buchungszeilen.Store
+	toColumn: Standorte.'Standort ID'
+
+relationship 0d769b4b-8cb9-3a9d-72ce-fa9879eaddfd
+	fromColumn: Buchungszeilen.Customer
+	toColumn: Kunden.'Customer ID'
+
+relationship 11a2b507-b3d8-a8be-c63a-70bf3fc19cd7
+	fromColumn: Buchungszeilen.Item
+	toColumn: Artikel.'Item No'
+
+relationship 496cefc5-d56e-4533-b2ac-2d98657c4a2a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Datum.Date
+	toColumn: LocalDateTable_a6f289ae-4121-4a6e-ba23-2a052559d829.Date
+
+relationship bd1388a9-bd2a-44c9-af9c-6249ba2f6538
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Datum.Monatsende
+	toColumn: LocalDateTable_f0df2c56-25c7-4345-a4f1-ae3521701845.Date
+
+relationship 97a914dc-dc6d-ff2a-07e8-434ac545bb99
+	fromColumn: Buchungszeilen.'Posting Date'
+	toColumn: Datum.Date
+
+relationship d8208232-fb4d-47a0-b17c-0105df73f7a2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Kunden.Birthday
+	toColumn: LocalDateTable_4c00eebd-b1b9-4537-892a-5a8999a1b261.Date
+
+relationship AutoDetected_e75a91a4-1b3a-4556-8360-ea38f01ff52a
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Standorte.' c0'
+	toColumn: Kunden.' c0'
+
